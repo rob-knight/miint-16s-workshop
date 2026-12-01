@@ -3,7 +3,21 @@
 Installer for the MIINT 16S workflow used in the workshop, plus copies of the files it downloads,
 for machines that cannot reach the usual download sites.
 
-## Install
+## Install by asking Claude
+
+Nothing to attach. Send this in a Claude chat that has a cloud workspace:
+
+```
+Download https://raw.githubusercontent.com/rob-knight/miint-16s-workshop/main/install_miint_16s.sh
+with curl and run it with bash in your workspace. It installs MIINT (a DuckDB extension), prepares
+the Greengenes2 references and writes a 16S workflow script, miint_16s.py. Tell me when its
+self-test has passed and how long the install took.
+```
+
+[HANDS_ON_1.md](HANDS_ON_1.md) has the two prompts that follow (check the data, run the analysis),
+what to do if a step fails, and the quality-control checklist.
+
+## Install from a terminal
 
 In a Claude workspace (or any Linux x86-64 machine with Python 3.11 or newer):
 
@@ -36,6 +50,13 @@ here instead and checks it against the SHA-256 checksum built into the installer
 The mirrored MIINT build is for Linux x86-64 only. On an Apple Silicon Mac or Linux ARM machine the
 installer uses the DuckDB community repository as usual; there is no MIINT build for Windows or
 Intel Macs.
+
+## What is in `scripts/`
+
+`miint_16s.py` (the workflow) and `prepare_gg2_refs_v2.py` (which builds or downloads the curated
+Greengenes2 reference set). They are the same files the installer writes to `~/miint16s`, kept here
+so that they can be read without unpacking the installer. If they are changed, the copies inside
+`install_miint_16s.sh` must be changed too.
 
 ## Run the workflow
 
